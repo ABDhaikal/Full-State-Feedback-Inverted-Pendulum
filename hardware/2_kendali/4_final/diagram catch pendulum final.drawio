@@ -1,0 +1,99 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="Zjlb41Ts4Ay1kpsDYo-J">
+    <mxGraphModel dx="1493" dy="2007" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" value="Start" vertex="1">
+          <mxGeometry height="80" width="80" x="290" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="arah = +1&lt;br&gt;(dorongan pertama ke x positif)" vertex="1">
+          <mxGeometry height="50" width="200" x="230" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="baca" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Baca encoder: x, ẋ, φ, φ̇&lt;br&gt;(tiap Ts = 5 ms)" vertex="1">
+          <mxGeometry height="50" width="200" x="230" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="8oHO7kxqPHNZnPLSNymQ-3" edge="1" parent="1" source="catch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="sf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8oHO7kxqPHNZnPLSNymQ-4" connectable="0" parent="8oHO7kxqPHNZnPLSNymQ-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="ya" vertex="1">
+          <mxGeometry relative="1" x="0.1693" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="catch" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Tertangkap?&lt;br&gt;|φ| ≤ 7° dan&lt;br&gt;|φ + φ̇/W0| ≤ 0,12 rad" vertex="1">
+          <mxGeometry height="110" width="300" x="180" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="bawah" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Lewat titik bawah?&lt;br&gt;(tanda φ berubah, |φ| &amp;gt; 90°,&lt;br&gt;|φ̇| &amp;gt; 0,5 rad/s)" vertex="1">
+          <mxGeometry height="120" width="280" x="190" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="arah" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="arah = −sign(φ̇)" vertex="1">
+          <mxGeometry height="50" width="200" x="230" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="jarak" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="x · arah &amp;lt; D/2 (2 cm) ?" vertex="1">
+          <mxGeometry height="90" width="240" x="210" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="dorong" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Motor jalan&lt;br&gt;PWM = arah · 80%" vertex="1">
+          <mxGeometry height="50" width="170" x="130" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="coast" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Motor coast&lt;br&gt;(PWM = 0)" vertex="1">
+          <mxGeometry height="50" width="170" x="360" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="sf" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="Algoritma State Feedback" vertex="1">
+          <mxGeometry height="60" width="180" x="540" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="init" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="baca" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="baca" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="catch" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="catch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="bawah" value="Tidak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="bawah" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="arah" value="Ya">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="bawah" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="jarak" value="Tidak&lt;br&gt;(arah tetap)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="420" />
+              <mxPoint x="150" y="585" />
+              <mxPoint x="330" y="585" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="arah" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="jarak" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="jarak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="dorong" value="Ya">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="jarak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="coast" value="Tidak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="dorong" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="baca" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="820" />
+              <mxPoint x="60" y="820" />
+              <mxPoint x="60" y="155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="coast" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="baca" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="820" />
+              <mxPoint x="60" y="820" />
+              <mxPoint x="60" y="155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
